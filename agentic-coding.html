@@ -310,7 +310,17 @@ a.popopen{color:inherit;cursor:pointer;text-decoration:none;border-bottom:2px so
 .mtab td{font-size:17px;color:var(--ink);padding:4px 0;border-bottom:1px solid var(--line);white-space:nowrap}
 .mtab td.n{text-align:right;font-weight:700;color:var(--navy);font-size:19px;font-variant-numeric:tabular-nums}
 .models .pn{margin-top:10px;border-left:2px solid var(--red);padding:1px 0 1px 12px;font-size:16px;font-weight:500;color:var(--navy);white-space:nowrap}
+/* phones and tablets only (no mouse): back and next buttons in the margin around the slide */
+.tnav{display:none}
+@media (hover:none) and (pointer:coarse){
+ .tnav{display:flex;align-items:center;justify-content:center;position:fixed;z-index:60;bottom:calc(12px + env(safe-area-inset-bottom));width:46px;height:46px;padding:0 0 3px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.16);color:#fff;font:400 30px/1 -apple-system,system-ui,sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+ .tnav:active{background:rgba(255,255,255,.32)}
+ .tnav.p{left:calc(12px + env(safe-area-inset-left))}
+ .tnav.n{right:calc(12px + env(safe-area-inset-right))}
+}
 @media print{
+ .tnav{display:none!important}
  html,body{background:#fff}
  #stage{position:static;transform:none!important;width:auto;height:auto}
  .slide{display:block;position:relative;page-break-after:always;break-after:page}
@@ -2193,6 +2203,7 @@ Work on your own until you are done. If you have to make a choice, make it and l
 <div class="lsyn"><div><div class="lhd">What the literature has learned</div><div class="llessons"><div class="lcard" data-s="lessons:0"><div class="lnum">1</div><div class="lct">The value of bankruptcy depends on the nature of risk</div><div class="lcn">5 papers · table</div></div><div class="lcard" data-s="lessons:1"><div class="lnum">2</div><div class="lct">Individualized pricing is the dominant convention, and it matters</div><div class="lcn">5 papers</div></div><div class="lcard" data-s="lessons:2"><div class="lnum">3</div><div class="lct">Expense shocks are necessary to match the data</div><div class="lcn">3 papers</div></div><div class="lcard" data-s="lessons:3"><div class="lnum">4</div><div class="lct">Garnishment is the best-fitting cost of default</div><div class="lcn">2 papers</div></div><div class="lcard" data-s="lessons:4"><div class="lnum">5</div><div class="lct">The credit market, not household risk, drove the rise in bankruptcies</div><div class="lcn">6 papers</div></div><div class="lcard" data-s="lessons:5"><div class="lnum">6</div><div class="lct">Business cycles remain the frontier</div><div class="lcn">4 papers</div></div></div><div class="lhd" style="margin-top:16px">Methods</div><div class="lmeths"><div class="lcard lmeth" data-s="methods:0"><div class="lct">Existence</div><div class="ltz">Chatterjee et al. (2007) is the key reference for existence of a steady state with individualized pricing; Chatterjee et al. (2023) extend it to hidden types using extreme-value taste shocks.</div></div><div class="lcard lmeth" data-s="methods:1"><div class="lct">Computation</div><div class="ltz">Steady states use nested fixed points over value functions, price schedules and (in general equilibrium) the interest rate.</div></div><div class="lcard lmeth" data-s="methods:2"><div class="lct">Calibration</div><div class="ltz">Standard targets are the Chapter 7 filing rate (roughly 0.5–1% of households per year), unsecured debt relative to income or output, the share of households in debt, the average borrowing rate and its dispersion, and charge-off rates.</div></div></div></div><div><div class="lhd">Open questions for an Aiyagari economy with default</div><div class="lopens"><div class="lcard lopen" data-s="open:0"><div class="lct">The general-equilibrium crowding-out channel</div><div class="ltz">Li and Sarte (2006) and Chatterjee and Gordon (2012) reach opposite conclusions about how much consumer credit crowds out capital.</div></div><div class="lcard lopen" data-s="open:1"><div class="lct">Interest-rate determination</div><div class="ltz">Almost all quantitative work fixes the risk-free rate.</div></div><div class="lcard lopen" data-s="open:2"><div class="lct">Transitions and aggregate risk</div><div class="ltz">Most welfare comparisons are steady-state.</div></div><div class="lcard lopen" data-s="open:3"><div class="lct">Simultaneous borrowing and saving</div><div class="ltz">Canonical models allow only net positions, ruling out exemptions and the credit-card debt puzzle (Li and Sarte 2006; Exler and Tertilt 2020).</div></div><div class="lcard lopen" data-s="open:4"><div class="lct">Informal default</div><div class="ltz">Delinquency is far more frequent than bankruptcy (Drozd and Serrano-Padial 2017; Athreya et al. 2018; Athreya et al. 2019), yet most general-equilibrium models consider only formal bankruptcy.</div></div></div></div></div><div class="footer">Gideon Bornstein &nbsp;·&nbsp; Solving Structural Models with Agentic Coding</div><div class="pagenum">42</div></section>
 <div class="litm" id="litm"><div class="litp"><button class="litx" aria-label="Close">×</button><div class="lith"></div><div class="litb"></div><div class="litf"></div></div></div>
 </div>
+<button class="tnav p" aria-label="Previous">&#8249;</button><button class="tnav n" aria-label="Next">&#8250;</button>
 <script>
 (function(){
  var POP={open:function(id){var p=document.getElementById('pop-'+id);if(p)p.classList.add('on')},
@@ -2310,6 +2321,16 @@ Work on your own until you are done. If you have to make a choice, make it and l
   hit.addEventListener('mouseleave',function(){g.style.display='none';tip.style.display='none'});
  });
 
+ /* touch screens: the buttons above, and a sideways swipe (left: next, right: back). Mouse, keys and clicker are unchanged.
+    A swipe that starts in something scrollable, a video or a chart, or while a pop-up is open or the page is zoomed in, is left alone */
+ [].forEach.call(document.querySelectorAll('.tnav'),function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();b.classList.contains('p')?prev():next()})});
+ var sw=null;
+ addEventListener('touchstart',function(e){var t=e.target,vv=window.visualViewport;sw=null;
+  if(e.touches.length!==1||(vv&&vv.scale>1.05)||document.querySelector('.pdfpop.on,.litm.on,.lb.on'))return;
+  if(t.closest&&t.closest('.pdfs,.pscroll,.mdv,video,canvas,input,.tnav'))return;
+  sw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
+ addEventListener('touchend',function(e){if(!sw)return;var c=e.changedTouches[0],dx=c.clientX-sw.x,dy=c.clientY-sw.y,dt=Date.now()-sw.t;sw=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy)&&dt<800)dx<0?next():prev()},{passive:true});
  addEventListener('hashchange',function(){var h=parseInt(location.hash.slice(1));if(h)show(h-1,false)});
  fit();var h=parseInt(location.hash.slice(1));show(h?h-1:0,false);
 })();
